@@ -1,6 +1,6 @@
 """TERD-YOLO: a lightweight YOLOv5n-based detector for small traffic prohibition signs."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .models import build_model  # noqa: E402
 

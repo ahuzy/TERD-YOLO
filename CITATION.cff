@@ -4,8 +4,8 @@ title: "TERD-YOLO"
 type: software
 authors:
   - name: "The TERD-YOLO Authors"
-version: 0.1.0
-date-released: 2026-12-08
+version: 0.1.1
+date-released: 2026-12-17
 license: MIT
 keywords:
   - object detection

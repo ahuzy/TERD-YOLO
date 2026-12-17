@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "terd_yolo"
-version = "0.1.0"
+version = "0.1.1"
 description = "TERD-YOLO: a lightweight YOLOv5n-based detector for small traffic prohibition signs (CE attention, CNeB neck, Wise-IoU v3)."
 readme = "README.md"
 requires-python = ">=3.9"
