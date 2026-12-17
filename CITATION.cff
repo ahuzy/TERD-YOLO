@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "TERD-YOLO"
+type: software
+authors:
+  - name: "The TERD-YOLO Authors"
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+keywords:
+  - object detection
+  - traffic sign detection
+  - small object detection
+  - YOLO

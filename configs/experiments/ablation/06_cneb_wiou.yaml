@@ -1,0 +1,6 @@
+# Ablation row 06: model yolov5n-cneb, box loss wiou.
+_base_: ../_default.yaml
+name: ablation_06_cneb_wiou
+model: yolov5n-cneb
+loss:
+  box: wiou

@@ -1,0 +1,4 @@
+_base_: ../_default.yaml
+name: compare_yolov5s
+model: yolov5s
+pretrained: weights/yolov5s_coco_state_dict.pt

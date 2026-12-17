@@ -1,0 +1,6 @@
+# Ablation row 08: model terd-yolo, box loss wiou.
+_base_: ../_default.yaml
+name: ablation_08_full
+model: terd-yolo
+loss:
+  box: wiou

@@ -1,0 +1,13 @@
+# ETSR-YOLO-style detector built from this package's modules (YOLOv5s width, C3+CA backbone,
+# CNeB neck, stride-4 detection scale, Wise-IoU). For the published implementation, train
+# with its released code and evaluate the weights with scripts/evaluate.py.
+_base_: ../_default.yaml
+name: compare_etsr_yolo
+model: etsr-yolo
+pretrained: weights/yolov5s_coco_state_dict.pt
+loss:
+  box: wiou
+hyp_overrides:
+  wiou_alpha: 1.9  # values of the ETSR-YOLO release
+  wiou_delta: 3.0
+  wiou_momentum: 0.000099  # 1 - 0.5 ** (1 / 7000)

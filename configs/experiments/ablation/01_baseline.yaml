@@ -1,0 +1,6 @@
+# Ablation row 01: model yolov5n, box loss ciou.
+_base_: ../_default.yaml
+name: ablation_01_baseline
+model: yolov5n
+loss:
+  box: ciou

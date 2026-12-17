@@ -1,0 +1,23 @@
+# Overlay for the quick CPU demo on synthetic data: small inputs, short schedule.
+# Initialization stays as configured (COCO-pretrained YOLOv5 weights when available).
+data: configs/data/synthetic.yaml
+train:
+  epochs: 25
+  batch: 16
+  nominal_batch: 16  # no gradient accumulation in the short schedule
+  imgsz: 160
+  workers: 0
+  device: cpu
+  cache: true
+  min_warmup_iters: 10
+hyp_overrides:
+  mosaic: 0.5
+  warmup_epochs: 1.0
+seeds: [0]
+eval:
+  exclude_file: data/synthetic/near_duplicates.csv
+benchmark:
+  warmup: 5
+  runs: 1
+  max_images: 16
+out_root: outputs/demo/runs

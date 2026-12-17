@@ -1,0 +1,33 @@
+# Shared settings for every experiment (Table 2 and the evaluation protocol).
+data_real: configs/data/prohibition12.yaml
+data_synthetic: configs/data/synthetic.yaml
+data: configs/data/prohibition12.yaml
+hyp_file: configs/hyp/terd.yaml
+hyp_overrides: {}
+framework: native
+pretrained: weights/yolov5n_coco_state_dict.pt  # COCO-pretrained YOLOv5n, see scripts/convert_yolov5_weights.py
+loss:
+  box: ciou
+train:
+  epochs: 150
+  batch: 16
+  imgsz: 640
+  workers: 4
+  device: cpu  # set to cuda:0 for GPU training
+  cache: false
+  deterministic: false
+  min_warmup_iters: 100
+eval:
+  batch: 16
+  conf_thres: 0.001
+  iou_thres: 0.6
+  workers: 0
+  exclude_file: data/prohibition12/near_duplicates.csv  # written by scripts/dedup_test.py
+benchmark:
+  fps: true
+  warmup: 100
+  runs: 3
+  gflops_imgsz: 640
+  max_images: null
+out_root: outputs/runs
+seeds: [0]

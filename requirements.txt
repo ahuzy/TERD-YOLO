@@ -1,0 +1,17 @@
+# Same as pyproject.toml dependencies; optional extras listed below.
+torch>=1.12
+torchvision>=0.13
+numpy>=1.22
+scipy>=1.8
+opencv-python-headless>=4.6
+pyyaml>=6.0
+pandas>=1.4
+matplotlib>=3.5
+# Optional: YOLOv8n / YOLO11n baselines
+# ultralytics>=8.3,<8.4
+# Optional: COCOeval on val.py JSON output and the imagehash pHash backend
+# pycocotools>=2.0
+# imagehash>=4.3
+# Development
+# pytest>=7
+# coverage>=7

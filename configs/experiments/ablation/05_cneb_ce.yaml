@@ -1,0 +1,6 @@
+# Ablation row 05: model terd-yolo, box loss ciou.
+_base_: ../_default.yaml
+name: ablation_05_cneb_ce
+model: terd-yolo
+loss:
+  box: ciou

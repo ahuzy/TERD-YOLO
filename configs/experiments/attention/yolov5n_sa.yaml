@@ -1,0 +1,4 @@
+# Shuffle attention at the CE position (no CNeB, no WIoU).
+_base_: ../_default.yaml
+name: attention_sa
+model: yolov5n-sa

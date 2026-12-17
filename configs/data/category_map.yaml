@@ -1,0 +1,31 @@
+# Mapping from source labels to the 12 target categories.
+# TT100K keys are TT100K category codes; "pl*" matches every speed limit code (pl5 ... pl120).
+# The CCTSDB2021 images and driving-video frames were re-annotated with LabelImg using the
+# target category names directly, so their mapping is the identity.
+# Check the TT100K codes against your copy of the annotations before building the dataset.
+tt100k:
+  pne: No Entry
+  p10: No Motor Vehicles
+  p26: No Trucks
+  p3: No Buses
+  p12: No Motorcycles
+  p11: No Honking
+  pnl: No Parking
+  pn: No Stopping
+  pl*: Speed Limit
+  p5: No U-turn
+  p23: No Left Turn
+  p19: No Right Turn
+labelimg:
+  No Entry: No Entry
+  No Motor Vehicles: No Motor Vehicles
+  No Trucks: No Trucks
+  No Buses: No Buses
+  No Motorcycles: No Motorcycles
+  No Honking: No Honking
+  No Parking: No Parking
+  No Stopping: No Stopping
+  Speed Limit: Speed Limit
+  No U-turn: No U-turn
+  No Left Turn: No Left Turn
+  No Right Turn: No Right Turn

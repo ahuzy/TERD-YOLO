@@ -1,0 +1,8 @@
+# YOLOv8n trained with the Ultralytics package (pip install -e ".[ultralytics]").
+_base_: ../_default.yaml
+name: compare_yolov8n
+framework: ultralytics
+model: yolov8n.yaml
+pretrained: yolov8n.pt  # COCO weights, downloaded into weights/ on first use; null trains from scratch
+ultralytics_args:
+  deterministic: false

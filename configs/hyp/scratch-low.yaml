@@ -1,0 +1,30 @@
+# YOLOv5 v7.0 "scratch-low" hyperparameters (reference values).
+lr0: 0.01  # initial learning rate (SGD)
+lrf: 0.01  # final learning-rate factor (lr0 * lrf)
+momentum: 0.937  # SGD momentum
+weight_decay: 0.0005  # scaled by batch * accumulate / 64
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+box: 0.05  # lambda_box
+cls: 0.5  # lambda_cls (scaled by nc / 80 * 3 / n_layers in the loss)
+cls_pw: 1.0
+obj: 1.0  # lambda_obj (scaled by (imgsz / 640)^2 * 3 / n_layers in the loss)
+obj_pw: 1.0
+iou_t: 0.20
+anchor_t: 4.0  # anchor-multiple threshold for target assignment
+fl_gamma: 0.0
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0
+autoanchor: true  # re-estimate anchors with k-means when best possible recall < 0.98

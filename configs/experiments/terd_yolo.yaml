@@ -1,0 +1,7 @@
+# TERD-YOLO main experiment: CE + CNeB + Wise-IoU v3.
+_base_: _default.yaml
+name: terd_yolo
+model: terd-yolo
+loss:
+  box: wiou
+seeds: [0, 1, 2]

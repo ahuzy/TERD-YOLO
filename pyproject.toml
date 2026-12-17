@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terd_yolo"
+version = "0.1.0"
+description = "TERD-YOLO: a lightweight YOLOv5n-based detector for small traffic prohibition signs (CE attention, CNeB neck, Wise-IoU v3)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "torch>=1.12",
+    "torchvision>=0.13",
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "opencv-python-headless>=4.6",
+    "pyyaml>=6.0",
+    "pandas>=1.4",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+ultralytics = ["ultralytics>=8.3,<8.4"]  # 8.4 keeps the 80-class head width when fine-tuning from COCO weights
+dev = ["pytest>=7", "coverage>=7", "ruff>=0.4"]
+external = ["pycocotools>=2.0", "imagehash>=4.3", "pillow>=9"]  # scripts/external_eval.py, dedup --backend imagehash
+
+[tool.setuptools.packages.find]
+include = ["terd_yolo*"]
+
+[tool.setuptools.package-data]
+terd_yolo = ["models/cfg/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 130

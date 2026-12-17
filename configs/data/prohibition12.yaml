@@ -1,0 +1,18 @@
+# 12-category traffic prohibition sign benchmark (CCTSDB2021 + TT100K + driving-video frames).
+# Build it with scripts/prepare_data.py; see data/README.md.
+path: data/prohibition12
+train: images/train
+test: images/test
+names:
+  - No Entry
+  - No Motor Vehicles
+  - No Trucks
+  - No Buses
+  - No Motorcycles
+  - No Honking
+  - No Parking
+  - No Stopping
+  - Speed Limit
+  - No U-turn
+  - No Left Turn
+  - No Right Turn
