@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.venv/
+venv/
+
+# Data (generated or obtained separately; see data/README.md)
+data/raw/
+data/processed/
+data/prohibition12/
+data/synthetic/
+
+# Weights and run outputs
+weights/
+*.pt
+*.pth
+*.ckpt
+*.h5
+outputs/
