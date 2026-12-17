@@ -23,7 +23,7 @@ Inference, box decoding, and NMS are unchanged.
 | Metrics (P, R, mAP, COCO AP by size) | `terd_yolo/evaluation/metrics.py`, `evaluator.py` |
 | Params / GFLOPs / FPS | `terd_yolo/evaluation/complexity.py` |
 
-The full list of components, equations, tables, and figures with their implementation is in [`docs/mapping.md`](docs/mapping.md).
+For development and testing, see the [component and test index](docs/mapping.md), organized by subsystem. The index also retains equation, figure, and table cross-references for research documentation.
 
 ## Data
 
@@ -62,7 +62,7 @@ TERD-YOLO/
 │   └── demo.yaml              # overlay for the CPU demo
 ├── scripts/                   # entry points: data, weights, training, evaluation, tables, figures
 ├── data/                      # dataset instructions; synthetic data is generated here
-├── docs/mapping.md            # component -> file mapping
+├── docs/mapping.md            # component and test index
 ├── outputs/                   # run outputs, tables, figures (created on first run)
 ├── tests/                     # unit and end-to-end tests
 ├── run_demo.sh, Makefile      # one-command demo and common tasks
@@ -157,7 +157,7 @@ Initialization uses the COCO-pretrained YOLOv5 checkpoints published by Ultralyt
 
 - Python ≥ 3.9, PyTorch ≥ 1.12, torchvision, NumPy, SciPy, OpenCV, PyYAML, pandas, Matplotlib
 - `pip install -e .` (or `pip install -r requirements.txt`); `pip install -e ".[dev]"` adds pytest and coverage; `pip install -e ".[ultralytics]"` adds the YOLOv8n/YOLO11n baselines (Ultralytics 8.3.x; 8.4 keeps the 80-class head width when fine-tuning from COCO weights, which changes the parameter count)
-- The demo and tests run on a CPU. Full training at 640×640 expects a CUDA GPU; the reference environment was PyTorch 1.12.1, CUDA 11.3, and an RTX 3060.
+- The demo and tests run on a CPU. Full training at 640×640 expects a CUDA GPU; the documented benchmark environment was PyTorch 1.12.1, CUDA 11.3, and an RTX 3060.
 - `make test` runs the test suite.
 
 ## Results

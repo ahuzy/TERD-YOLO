@@ -1,4 +1,4 @@
-# Training hyperparameters (Table 2): scratch-low with final learning-rate factor 0.17.
+# Training hyperparameters: scratch-low with final learning-rate factor 0.17.
 _base_: scratch-low.yaml
 lrf: 0.17
 # Wise-IoU v3 settings (used when loss.box == wiou).

@@ -1,5 +1,5 @@
-"""Parameter count (Eq. (15)) and GFLOPs (Eq. (14)) for every bundled model with 12 classes, and
-optionally FPS (Eq. (16)) of trained weights on the current device (e.g. a Raspberry Pi 4B CPU).
+"""Parameter count and GFLOPs for every bundled model with 12 classes, and
+optionally FPS of trained weights on the current device (e.g. a Raspberry Pi 4B CPU).
 
 Examples:
     python scripts/benchmark.py                       # cost table for all bundled models

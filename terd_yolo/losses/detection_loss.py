@@ -1,4 +1,4 @@
-"""Composite detection loss (Eq. (total)): box + objectness + classification, YOLOv5 target assignment."""
+"""Composite detection loss: box + objectness + classification, YOLOv5 target assignment."""
 
 from __future__ import annotations
 

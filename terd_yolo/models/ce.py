@@ -23,7 +23,7 @@ class ShuffleAttention(nn.Module):
     """Grouped channel and spatial attention unit (3C/G learnable parameters).
 
     The input is split into ``groups`` groups along the channel axis; each group
-    is halved into a channel branch (Eqs. (1)-(2)) and a spatial branch (Eq. (3)).
+    is halved into a channel branch and a spatial branch.
     """
 
     def __init__(self, channels: int, groups: int = 16):
@@ -32,10 +32,10 @@ class ShuffleAttention(nn.Module):
             raise ValueError(f"channels ({channels}) must be divisible by 2 * groups ({2 * groups})")
         self.groups = groups
         c_half = channels // (2 * groups)  # C' = C / (2G)
-        # Eq. (2): channel weights w_c, b_c.
+        # Channel attention weights w_c and b_c.
         self.cweight = nn.Parameter(torch.zeros(1, c_half, 1, 1))
         self.cbias = nn.Parameter(torch.ones(1, c_half, 1, 1))
-        # Eq. (3): spatial weights w_s, b_s and group normalization (one channel per group, affine).
+        # Spatial attention weights w_s and b_s; affine group normalization (one channel per group).
         self.sweight = nn.Parameter(torch.zeros(1, c_half, 1, 1))
         self.sbias = nn.Parameter(torch.ones(1, c_half, 1, 1))
         self.gn = nn.GroupNorm(c_half, c_half)
@@ -46,11 +46,11 @@ class ShuffleAttention(nn.Module):
         x = x.reshape(b * self.groups, c // self.groups, h, w)
         x_c, x_s = x.chunk(2, dim=1)
 
-        # Channel branch. Eq. (1): global average pooling; Eq. (2): sigmoid(w_c * z + b_c) * X_c.
+        # Channel branch: global average pooling and sigmoid gating.
         z = x_c.mean(dim=(2, 3), keepdim=True)
         y_c = x_c * self.sigmoid(self.cweight * z + self.cbias)
 
-        # Spatial branch. Eq. (3): sigmoid(w_s * GN(X_s) + b_s) * X_s.
+        # Spatial branch: normalized features and sigmoid gating.
         y_s = x_s * self.sigmoid(self.sweight * self.gn(x_s) + self.sbias)
 
         y = torch.cat((y_c, y_s), dim=1).reshape(b, c, h, w)
@@ -67,7 +67,7 @@ class CenterEffect(nn.Module):
     def __init__(self, c1: int, c2: int, groups: int = 16):
         super().__init__()
         self.cv1 = nn.Conv2d(c1, c2, 3, 1, 1, bias=False)
-        self.act = nn.SiLU()  # default; not specified by the reference method
+        self.act = nn.SiLU()  # SiLU activation (implementation default).
         self.cv2 = nn.Conv2d(c2, c2, 1, 1, 0, bias=False)
         self.att = ShuffleAttention(c2, groups)
 

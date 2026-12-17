@@ -1,4 +1,4 @@
-"""Detection metrics: P, R (Eqs. (10)-(11)), AP (Eq. (13), 101-point interpolation), mAP (Eq. (12)),
+"""Detection metrics: precision, recall, AP (101-point interpolation), mAP,
 and COCO-style AP by object size from the same set of detections.
 """
 
@@ -48,7 +48,7 @@ def match_predictions(pred: np.ndarray, gt: np.ndarray, iouv: np.ndarray = IOU_T
 
 
 def compute_ap(recall: np.ndarray, precision: np.ndarray) -> float:
-    """Area under the precision envelope, Eq. (13), sampled at 101 recall points."""
+    """Area under the precision envelope, sampled at 101 recall points."""
     mrec = np.concatenate(([0.0], recall, [1.0]))
     mpre = np.concatenate(([1.0], precision, [0.0]))
     mpre = np.flip(np.maximum.accumulate(np.flip(mpre)))
@@ -109,7 +109,7 @@ def ap_per_class(
 
 
 def summarize_yolo(stats: Dict[str, np.ndarray]) -> Dict[str, float]:
-    """Mean P, R, mAP@0.5 and mAP@0.5:0.95 over classes with ground truth (Eq. (12))."""
+    """Mean P, R, mAP@0.5 and mAP@0.5:0.95 over classes with ground truth."""
     valid = stats["n_gt"] > 0
     ap = stats["ap"][valid]
     return {

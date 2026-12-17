@@ -1,4 +1,4 @@
-# Shared settings for every experiment (Table 2 and the evaluation protocol).
+# Shared training and evaluation settings for every experiment.
 data_real: configs/data/prohibition12.yaml
 data_synthetic: configs/data/synthetic.yaml
 data: configs/data/prohibition12.yaml

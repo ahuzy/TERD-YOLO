@@ -1,5 +1,5 @@
-# Which experiment configs feed which table or figure.
-ablation:  # Table 3
+# Experiment groups used by training, evaluation, and reporting.
+ablation:  # Component combinations
   - configs/experiments/ablation/01_baseline.yaml
   - configs/experiments/ablation/02_cneb.yaml
   - configs/experiments/ablation/03_ce.yaml
@@ -8,12 +8,12 @@ ablation:  # Table 3
   - configs/experiments/ablation/06_cneb_wiou.yaml
   - configs/experiments/ablation/07_ce_wiou.yaml
   - configs/experiments/ablation/08_full.yaml
-attention:  # Table 4 (YOLOv5n and YOLOv5n + CE rows reuse ablation rows 1 and 3)
+attention:  # Reuse the baseline and CE-only ablation configurations.
   - configs/experiments/ablation/01_baseline.yaml
   - configs/experiments/attention/yolov5n_sa.yaml
   - configs/experiments/attention/yolov5n_ca.yaml
   - configs/experiments/ablation/03_ce.yaml
-compare:  # Table 5, Figs. 4-6 (TERD-YOLO and YOLO11n over seeds 0, 1, 2)
+compare:  # Detector comparison; TERD-YOLO and YOLO11n use seeds 0, 1, 2.
   - configs/experiments/compare/yolov3_tiny.yaml
   - configs/experiments/ablation/01_baseline.yaml
   - configs/experiments/compare/yolov5s.yaml

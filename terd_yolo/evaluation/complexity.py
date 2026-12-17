@@ -1,4 +1,4 @@
-"""Model cost: parameter count (Eq. (15)), GFLOPs (Eq. (14)), and FPS (Eq. (16))."""
+"""Model cost: parameter count, GFLOPs, and FPS."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .nms import non_max_suppression
 
 
 def count_parameters(model: nn.Module) -> int:
-    """Eq. (15) numerator: number of learnable parameters summed over all layers.
+    """Number of model parameters summed over all layers.
 
     Every ``nn.Parameter`` counts, including those of loaded checkpoints whose
     ``requires_grad`` flag is switched off for inference.
@@ -26,7 +26,7 @@ def count_parameters(model: nn.Module) -> int:
 
 @torch.no_grad()
 def count_gflops(model: nn.Module, imgsz: int = 640, ch: int = 3) -> float:
-    """Eq. (14) summed over all convolution and linear layers for one ``imgsz`` x ``imgsz`` input.
+    """Floating-point operation count summed over all convolution and linear layers for one ``imgsz`` x ``imgsz`` input.
 
     Conv: 2 * H_out * W_out * C_out * C_in * K_h * K_w / g. Linear layers (the 1x1 projections
     inside ConvNeXt blocks) are counted as 2 * tokens * in * out.
@@ -67,7 +67,7 @@ def measure_fps(
     device: str = "cpu",
     max_images: Optional[int] = None,
 ) -> Dict[str, float]:
-    """Eq. (16): FPS = N_img / T, timing preprocessing, inference, and NMS at batch size 1 in FP32.
+    """FPS = N_img / T, timing preprocessing, inference, and NMS at batch size 1 in FP32.
 
     Images are read before timing; ``warmup`` images are processed first and excluded.
     Returns the FPS averaged over ``runs`` passes and the per-run values.
